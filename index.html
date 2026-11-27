@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOJA MODELO • Demonstração Catálogo Digital | Órbita Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body class="bg-tema-main text-tema-main antialiased min-h-screen flex flex-col">
+
+    <!-- BARRA DE DEMONSTRAÇÃO COMERCIAL (VENDE O SISTEMA SOZINHA PARA O LOJISTA!) -->
+    <div class="bg-emerald-950 text-emerald-100 border-b border-emerald-800/60 text-[11px] font-mono py-2 px-3 z-50">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="uppercase tracking-wider font-bold">MODO DEMONSTRAÇÃO INTERATIVA • ÓRBITA DIGITAL</span>
+                <span class="hidden lg:inline text-emerald-300/80">— Teste escolher tamanhos, montar a sacola e cadastrar peças!</span>
+            </div>
+            <div class="flex items-center gap-2 ml-auto">
+                <button type="button" id="btn-trocar-tema" class="px-2.5 py-1 bg-black/40 hover:bg-black/70 border border-emerald-500/40 text-white uppercase tracking-wider transition-smooth flex items-center gap-1.5">
+                    <i class="fa-solid fa-palette text-emerald-400"></i>
+                    <span id="label-tema-atual">Alternar Claro/Escuro</span>
+                </button>
+                <a href="admin/index-adm.html" class="px-2.5 py-1 bg-white/10 hover:bg-white/20 border border-white/20 text-white uppercase tracking-wider transition-smooth flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders"></i> Testar Painel Lojista
+                </a>
+                <a id="link-contratar-topo" href="#" target="_blank" rel="noopener noreferrer" class="px-3 py-1 bg-emerald-500 hover:bg-emerald-400 text-black font-black uppercase tracking-wider transition-smooth flex items-center gap-1">
+                    <i class="fa-brands fa-whatsapp"></i> Quero na Minha Loja
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Sticky da Loja -->
+    <header class="sticky top-0 z-40 bg-tema-main/90 backdrop-blur-md border-b border-tema">
+        <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between relative">
+            <!-- Nav Esquerda -->
+            <div class="flex items-center space-x-6">
+                <button id="menu-toggle" class="md:hidden text-tema-main focus:outline-none" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <nav class="hidden md:flex items-center space-x-6 text-xs font-black uppercase tracking-widest">
+                    <a href="#loja" class="hover:opacity-70 transition-smooth">Coleção</a>
+                    <a href="#como-funciona" class="hover:opacity-70 transition-smooth">Vantagens</a>
+                    <a href="#guia-medidas" class="hover:opacity-70 transition-smooth">Medidas</a>
+                </nav>
+            </div>
+
+            <!-- Emblema Centralizado ("SUA LOGO AQUI") -->
+            <div class="absolute left-1/2 -translate-x-1/2 text-center">
+                <a href="#" class="block leading-none">
+                    <span class="block text-base md:text-xl font-black uppercase tracking-[0.25em]">AURA STUDIO</span>
+                    <span class="inline-block text-[9px] font-mono uppercase tracking-widest px-2 py-0.5 mt-0.5 border border-tema text-tema-muted">SUA LOGO AQUI</span>
+                </a>
+            </div>
+
+            <!-- Ações Direita -->
+            <div class="flex items-center space-x-3 md:space-x-4">
+                <button id="carrinho-btn" class="relative p-2 text-tema-main hover:opacity-75 transition-smooth focus:outline-none flex items-center gap-2" aria-label="Sacola">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span class="hidden sm:inline text-xs font-mono uppercase tracking-wider">Sacola</span>
+                    <span id="carrinho-contador" class="absolute -top-0.5 left-4 bg-emerald-500 text-black text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-tema-main transform -translate-x-full transition-transform duration-300 md:hidden flex flex-col p-6">
+        <div class="flex justify-between items-center mb-8 pb-4 border-b border-tema">
+            <div>
+                <span class="font-black uppercase tracking-widest text-lg block">AURA STUDIO</span>
+                <span class="text-[10px] font-mono uppercase text-tema-muted">Catálogo Demonstrativo</span>
+            </div>
+            <button id="menu-close" class="text-tema-main text-2xl focus:outline-none"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <nav class="flex flex-col space-y-6 text-lg font-black uppercase tracking-wider">
+            <a href="#loja" class="mobile-link">Ver Catálogo</a>
+            <a href="#como-funciona" class="mobile-link">Como Funciona</a>
+            <a href="#guia-medidas" class="mobile-link">Guia de Medidas</a>
+            <a href="admin/index-adm.html" class="mobile-link text-emerald-500 text-sm font-mono pt-4 border-t border-tema">
+                <i class="fa-solid fa-sliders mr-2"></i> Testar Painel de Cadastro
+            </a>
+        </nav>
+    </div>
+
+    <!-- Hero Section Neutra & Aspiracional de Moda -->
+    <section class="relative h-[68vh] min-h-[460px] flex items-center justify-center overflow-hidden border-b border-tema bg-zinc-950 text-white">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1600&q=80" alt="Vitrine Loja Modelo" class="w-full h-full object-cover object-center opacity-45">
+            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/50"></div>
+        </div>
+        <div class="relative z-10 text-center px-4 max-w-3xl mx-auto hero-animate">
+            <span class="inline-block text-[11px] font-mono uppercase tracking-[0.25em] px-3 py-1 border border-white/30 bg-black/50 backdrop-blur-sm mb-4 text-emerald-300">
+                Personalizado com a Identidade da Sua Loja
+            </span>
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-wider leading-tight mb-4">
+                Nova Coleção<br>Temporada 2027
+            </h1>
+            <p class="text-zinc-200 font-mono text-xs sm:text-sm uppercase tracking-wider max-w-xl mx-auto mb-8 leading-relaxed">
+                Escolha suas peças favoritas, selecione a numeração e envie seu pedido direto para nosso atendimento no WhatsApp em segundos.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="#loja" class="bg-white text-black hover:bg-zinc-200 font-black uppercase tracking-widest text-xs px-8 py-4 transition-smooth">
+                    Explorar Peças
+                </a>
+                <a href="admin/index-adm.html" class="border border-white/50 bg-black/40 hover:bg-white/10 text-white font-mono uppercase tracking-widest text-xs px-6 py-4 transition-smooth">
+                    <i class="fa-solid fa-gear mr-1.5"></i> Ver Painel do Lojista
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Loja / Produtos (Colocada logo abaixo do Hero para o cliente já testar!) -->
+    <section id="loja" class="py-16 px-4 max-w-7xl mx-auto w-full">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 border-b border-tema pb-6">
+            <div>
+                <span class="text-tema-muted font-mono text-xs uppercase tracking-widest block mb-2">// Vitrine Digital Interativa</span>
+                <h2 class="text-2xl md:text-3xl font-black uppercase tracking-tight">Peças Disponíveis</h2>
+            </div>
+            <!-- Filtros de Categoria -->
+            <div id="filtros-categorias" class="flex flex-wrap gap-2 mt-4 md:mt-0 font-mono text-xs">
+                <button class="px-4 py-2 border border-tema btn-tema-principal font-bold uppercase tracking-wider transition-smooth filtro-btn active" data-slug="todos">Todos</button>
+            </div>
+        </div>
+
+        <div id="produtos-wrapper" class="space-y-16"></div>
+    </section>
+
+    <!-- Seção Explicativa (Ajuda a vender para o dono da loja que abre o link!) -->
+    <section id="como-funciona" class="py-16 px-4 border-t border-b border-tema bg-tema-elevated">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-tema-muted font-mono text-xs uppercase tracking-widest block mb-2">// Experiência Sem Atrito</span>
+                <h2 class="text-2xl md:text-3xl font-black uppercase tracking-wider">Como sua cliente compra em 3 cliques</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-mono">
+                <div class="bg-tema-card border border-tema p-6">
+                    <span class="text-xs text-emerald-500 font-bold block mb-2">01 // ESCOLHA RÁPIDA</span>
+                    <h3 class="font-sans font-black uppercase text-base mb-2">Fim do "Tem Tamanho M?"</h3>
+                    <p class="text-xs text-tema-muted leading-relaxed">Sua cliente vê fotos nítidas, preços, descrição e apenas os tamanhos disponíveis de cada peça direto no link da sua bio.</p>
+                </div>
+                <div class="bg-tema-card border border-tema p-6">
+                    <span class="text-xs text-emerald-500 font-bold block mb-2">02 // SACOLA INTELIGENTE</span>
+                    <h3 class="font-sans font-black uppercase text-base mb-2">Soma Automática</h3>
+                    <p class="text-xs text-tema-muted leading-relaxed">Ela adiciona várias peças na sacola (aumentando seu ticket médio!) e o sistema calcula os subtotais e o valor total sem erro.</p>
+                </div>
+                <div class="bg-tema-card border border-tema p-6">
+                    <span class="text-xs text-emerald-500 font-bold block mb-2">03 // DIRETO NO WHATSAPP</span>
+                    <h3 class="font-sans font-black uppercase text-base mb-2">Zero Taxa por Venda</h3>
+                    <p class="text-xs text-tema-muted leading-relaxed">O pedido chega formatado no WhatsApp da vendedora com código, peças, tamanhos e total — pronto apenas para enviar a chave Pix!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Guia de Medidas Limpa (100% HTML/CSS, sem imagens da Under!) -->
+    <section id="guia-medidas" class="py-16 px-4 max-w-4xl mx-auto text-center w-full">
+        <span class="text-tema-muted font-mono text-xs uppercase tracking-widest block mb-2">// Referência de Caimento</span>
+        <h2 class="text-2xl md:text-3xl font-black uppercase tracking-wider mb-3">Guia de Medidas Padrão</h2>
+        <p class="text-tema-muted font-mono text-xs uppercase mb-8">Personalizável com a tabela exata de tamanhos (PP ao GG ou 36 ao 46) da sua loja.</p>
+
+        <div class="overflow-x-auto border border-tema bg-tema-card">
+            <table class="w-full text-center font-mono text-xs border-collapse">
+                <thead>
+                    <tr class="border-b border-tema bg-tema-elevated uppercase text-tema-muted">
+                        <th class="py-3.5 px-4">Tamanho</th>
+                        <th class="py-3.5 px-4">Numeração</th>
+                        <th class="py-3.5 px-4">Busto / Tórax</th>
+                        <th class="py-3.5 px-4">Cintura</th>
+                        <th class="py-3.5 px-4">Quadril</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-800/30">
+                    <tr><td class="py-3 px-4 font-bold">PP</td><td class="py-3 px-4">34 - 36</td><td class="py-3 px-4">82 - 86 cm</td><td class="py-3 px-4">62 - 66 cm</td><td class="py-3 px-4">88 - 92 cm</td></tr>
+                    <tr><td class="py-3 px-4 font-bold">P</td><td class="py-3 px-4">38</td><td class="py-3 px-4">87 - 91 cm</td><td class="py-3 px-4">67 - 71 cm</td><td class="py-3 px-4">93 - 97 cm</td></tr>
+                    <tr><td class="py-3 px-4 font-bold">M</td><td class="py-3 px-4">40 - 42</td><td class="py-3 px-4">92 - 97 cm</td><td class="py-3 px-4">72 - 77 cm</td><td class="py-3 px-4">98 - 103 cm</td></tr>
+                    <tr><td class="py-3 px-4 font-bold">G</td><td class="py-3 px-4">44</td><td class="py-3 px-4">98 - 104 cm</td><td class="py-3 px-4">78 - 84 cm</td><td class="py-3 px-4">104 - 110 cm</td></tr>
+                    <tr><td class="py-3 px-4 font-bold">GG</td><td class="py-3 px-4">46 - 48</td><td class="py-3 px-4">105 - 112 cm</td><td class="py-3 px-4">85 - 92 cm</td><td class="py-3 px-4">111 - 118 cm</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Sidebar Sacola Slide-in -->
+    <div id="carrinho-overlay" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden transition-opacity"></div>
+    <div id="carrinho-sidebar" class="fixed top-0 right-0 z-50 w-full max-w-md h-full bg-tema-card border-l border-tema transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-tema flex items-center justify-between">
+            <div>
+                <h3 class="font-black uppercase tracking-wider text-base">Sua Sacola</h3>
+                <span class="text-[10px] font-mono uppercase text-tema-muted">Demonstração de Pedido</span>
+            </div>
+            <button id="carrinho-fechar" class="text-tema-muted hover:text-tema-main text-xl"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <div id="carrinho-itens" class="flex-1 overflow-y-auto p-6 space-y-4 divide-y divide-zinc-700/30"></div>
+
+        <div class="p-6 border-t border-tema bg-tema-elevated">
+            <div class="flex justify-between items-center mb-4 font-black uppercase text-lg">
+                <span>Total:</span>
+                <span id="carrinho-total" class="font-mono text-xl">R$ 0,00</span>
+            </div>
+
+            <form id="form-checkout" class="space-y-2.5">
+                <input type="text" id="checkout-nome" placeholder="SEU NOME (EX: MARIA)" required minlength="2" maxlength="80" class="w-full bg-tema-card border border-tema px-4 py-3 text-xs font-mono uppercase text-tema-main placeholder-zinc-500 focus:outline-none">
+                <input type="tel" id="checkout-whatsapp" placeholder="SEU WHATSAPP COM DDD" required minlength="8" maxlength="18" value="11999999999" class="w-full bg-tema-card border border-tema px-4 py-3 text-xs font-mono uppercase text-tema-main placeholder-zinc-500 focus:outline-none">
+                <textarea id="checkout-obs" placeholder="OBSERVAÇÕES (EX: ENTREGAR À TARDE)" rows="2" maxlength="250" class="w-full bg-tema-card border border-tema px-4 py-3 text-xs font-mono uppercase text-tema-main placeholder-zinc-500 focus:outline-none"></textarea>
+                
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-black uppercase tracking-wider py-4 transition-smooth flex items-center justify-center gap-2 text-xs mt-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Ver Pedido no WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EXCLUSIVO DE VENDA: MOSTRA EXATAMENTE COMO O PEDIDO CHEGA NO WHATSAPP DA LOJA! -->
+    <div id="modal-preview-whatsapp" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-zinc-900 border border-emerald-500/50 text-white max-w-lg w-full p-6 shadow-2xl relative">
+            <button type="button" id="fechar-preview-whatsapp" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-2 text-emerald-400 font-mono text-xs uppercase mb-2">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span class="font-bold">Simulação Concluída com Sucesso!</span>
+            </div>
+            <h3 class="text-lg font-black uppercase tracking-wide mb-2">Veja como o pedido chega mastigado no WhatsApp da sua loja:</h3>
+            <pre id="texto-preview-whatsapp" class="bg-[#0b141a] border border-emerald-900/60 text-emerald-50 p-4 text-xs font-mono whitespace-pre-wrap max-h-60 overflow-y-auto mb-5 rounded"></pre>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <a id="btn-abrir-whats-real" href="#" target="_blank" rel="noopener noreferrer" class="bg-zinc-800 hover:bg-zinc-700 border border-zinc-600 text-white text-center font-mono uppercase text-xs py-3.5 px-4 transition-smooth flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-mobile-screen"></i> Testar no Meu WhatsApp
+                </a>
+                <a id="btn-quero-catalogo-modal" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 hover:bg-emerald-400 text-black font-black text-center uppercase text-xs py-3.5 px-4 transition-smooth flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Quero Esse Catálogo!
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-tema py-12 px-4 text-center text-xs font-mono text-tema-muted uppercase tracking-widest mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-left">
+                <span class="font-sans font-black text-sm text-tema-main tracking-widest block">AURA STUDIO • LOJA MODELO</span>
+                <span class="text-[10px]">Vitrine Demonstrativa Personalizável</span>
+            </div>
+            <div class="space-y-1">
+                <p>Tecnologia desenvolvida por <span class="text-tema-main font-bold">Órbita Digital</span></p>
+                <p class="text-[10px]">Catálogos Digitais, Landing Pages & Soluções Web</p>
+            </div>
+            <a href="admin/index-adm.html" class="hover:text-tema-main transition-smooth flex items-center gap-2 border border-tema px-4 py-2">
+                <i class="fa-solid fa-sliders text-[11px]"></i> Testar Área Admin
+            </a>
+        </div>
+    </footer>
+
+    <script src="JS/db.js"></script>
+    <script src="JS/app-bundle.js"></script>
+</body>
+</html>
